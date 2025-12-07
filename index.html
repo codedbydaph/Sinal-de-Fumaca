@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sinal de Fumaça</title>
+    <link rel="icon" href="img/fumaca.jpg" type="image/x-icon">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header class="pro-header">
+        <div class="brand-area">
+            <div class="app-name">Sinal de Fumaça</div>
+        </div>
+
+        <div class="header-controls">
+            <button class="theme-btn" onclick="toggleTheme()">
+                <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </button>
+            
+            <div class="status-box">
+                <span class="status-label">SATÉLITE</span>
+                <span class="status-val">CONECTADO</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="map"></div>
+
+    <button class="fab-action" onclick="toggleChat()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </button>
+
+    <div id="chat-overlay" class="chat-container hidden">
+        <div class="chat-header">
+            <div class="chat-status">
+                <div class="status-dot"></div>
+                <span id="chat-title">COMANDO CENTRAL</span>
+            </div>
+            <button class="close-chat" onclick="toggleChat()">✕</button>
+        </div>
+        
+        <div class="chat-body" id="chat-messages">
+            <div class="message bot">
+                <div class="msg-content">Sistema online. Envie coordenadas e atualizações.</div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="msg-input" placeholder="Descreva a situação..." onkeypress="handleEnter(event)">
+            <button class="btn-send" onclick="enviarMensagem()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>

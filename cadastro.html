@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sinal de Fumaça - Acesso</title>
+    <link rel="icon" href="img/fumaca.jpg" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/cadastro.css">
+</head>
+<body>
+    <div id="login-screen" class="login-overlay civil-theme">
+        <div class="login-card">
+            
+            <div class="login-header">
+                <div class="login-title">Sinal de Fumaça</div>
+                <div class="login-subtitle">Sistema Integrado de Monitoramento</div>
+            </div>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="mudarAba('civil')" id="tab-civil">SOCIEDADE CIVIL</button>
+                <button class="tab-btn" onclick="mudarAba('gov')" id="tab-gov">GOVERNO</button>
+            </div>
+
+            <form id="form-civil" onsubmit="realizarLogin(event, 'civil')">
+                <div class="form-group">
+                    <input type="tel" id="civil-tel" class="app-input" placeholder="Seu Celular (WhatsApp)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="civil-org" class="app-input" placeholder="Organização / ONG (Opcional)">
+                </div>
+                <button type="submit" class="btn-submit btn-civil">Conectar à Rede</button>
+                <p class="helper-text">Seu IP será registrado para validação de alertas comunitários.</p>
+            </form>
+
+            <form id="form-gov" class="hidden-form" onsubmit="realizarLogin(event, 'gov')">
+                <div class="form-group">
+                    <input type="text" class="app-input" placeholder="Matrícula SIAPE / Militar" required>
+                </div>
+                <div class="form-group">
+                    <select class="app-input" style="color: #ccc">
+                        <option value="" disabled selected>Selecione a Agência</option>
+                        <option>IBAMA</option>
+                        <option>ICMBio</option>
+                        <option>CBM (Bombeiros)</option>
+                        <option>Defesa Civil</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="app-input" placeholder="Senha de Comando" required>
+                </div>
+                <button type="submit" class="btn-submit btn-gov">Acesso Administrativo</button>
+                <p class="helper-text">Área restrita. Tentativas não autorizadas são reportadas.</p>
+            </form>
+
+        </div>
+    </div>
+    
+    <script src="./js/cadastro.js"></script>
+</body>
+</html>
